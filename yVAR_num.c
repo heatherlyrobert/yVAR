@@ -366,18 +366,21 @@ yVAR_pointer       (char a_test [LEN_TERSE], void *a_expect, void *a_actual)
 char yVAR_ptrs    (char a_test [LEN_TERSE], void *a_actual) { return yVAR_pointer (a_test, NULL, a_actual); }
 
 char
-yVAR_real               (char a_test [LEN_TERSE], ldouble a_expect, ldouble a_actual)
+yVAR_real               (char a_test [LEN_TERSE], double a_expect, double a_actual)
 {
+   char        x_decs      =    0;
    char        x_exp       [LEN_TITLE] = "";
    char        x_act       [LEN_TITLE] = "";
    char        x_test      [LEN_TERSE] = "";
-   printf ("\n");
-   snprintf (x_exp , LEN_TITLE, "%16.14e", (double) a_expect);
-   printf ("x_exp  å%sæ\n", x_exp);
-   snprintf (x_act , LEN_TITLE, "%16.14e", (double) a_actual);
-   printf ("x_act  å%sæ\n", x_act);
-   sprintf (x_test, "s%s", a_test + 1);
-   printf ("x_test å%sæ\n", x_test);
+   if (strlen (a_test) == 7 && strncmp (a_test, "r_dec/", 6) == 0) {
+      if (strchr ("123456789", a_test [6]) != NULL) x_decs = a_test [6] - '0';
+      strcpy (x_test, "s_equal");
+   } else {
+      x_decs = 14;
+      sprintf (x_test, "s%s", a_test + 1);
+   }
+   snprintf (x_exp , LEN_TITLE, "%.*e", x_decs, a_expect);
+   snprintf (x_act , LEN_TITLE, "%.*e", x_decs, a_actual);
    return yVAR_string (x_test, x_exp, x_act);
 }
 

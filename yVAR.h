@@ -37,7 +37,7 @@ char        yVAR_ullong             (char a_test [LEN_TERSE], ullong a_expect, u
 char        yVAR_ints               (char a_test [LEN_TERSE], llong a_actual);
 char        yVAR_pointer            (char a_test [LEN_TERSE], void *a_expect, void *a_actual);
 char        yVAR_ptrs               (char a_test [LEN_TERSE], void *a_actual);
-char        yVAR_real               (char a_test [LEN_TERSE], ldouble a_expect, ldouble a_actual);
+char        yVAR_real               (char a_test [LEN_TERSE], double a_expect, double a_actual);
 
 
 
