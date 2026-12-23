@@ -373,7 +373,8 @@ yVAR_real               (char a_test [LEN_TERSE], double a_expect, double a_actu
    char        x_act       [LEN_TITLE] = "";
    char        x_test      [LEN_TERSE] = "";
    if (strlen (a_test) == 7 && strncmp (a_test, "r_dec/", 6) == 0) {
-      if (strchr ("123456789", a_test [6]) != NULL) x_decs = a_test [6] - '0';
+      if      (strchr ("123456789", a_test [6]) != NULL) x_decs = a_test [6] - '0';
+      else if (strchr ("abcdef"   , a_test [6]) != NULL) x_decs = a_test [6] - 'A';
       strcpy (x_test, "s_equal");
    } else {
       x_decs = 14;
